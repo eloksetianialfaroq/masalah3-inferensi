@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Kesimpulan - Masalah 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        /* Matrix rain background */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+            opacity: 0.1;
+        }
+
+        .matrix-column {
+            position: absolute;
+            color: #00ff00;
+            font-size: 12px;
+            opacity: 0.3;
+            animation: matrix-fall linear infinite;
+        }
+
+        @keyframes matrix-fall {
+            0% { transform: translateY(-100vh); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, #ff00ff 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 8s infinite linear;
+            z-index: -1;
+        }
+
+        .particle:nth-child(2n) {
+            background: radial-gradient(circle, #00ffff 0%, transparent 70%);
+            animation-duration: 6s;
+        }
+
+        .particle:nth-child(3n) {
+            background: radial-gradient(circle, #00ff00 0%, transparent 70%);
+            animation-duration: 10s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            padding: 50px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #00ff00, #ff00ff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            text-shadow: 0 0 30px rgba(255, 0, 255, 0.5);
+            margin-bottom: 20px;
+            transform: translateZ(0);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            color: #00ffff;
+            opacity: 0.9;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            padding: 40px 0;
+        }
+
+        .cyber-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid rgba(255, 0, 255, 0.4);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(255, 0, 255, 0.2);
+            transform-style: preserve-3d;
+            transform: rotateX(0deg) rotateY(0deg);
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.2), transparent);
+            transition: left 0.8s;
+            z-index: 1;
+        }
+
+        .cyber-card:hover::before {
+            left: 100%;
+        }
+
+        .cyber-card:hover {
+            transform: rotateX(10deg) rotateY(10deg) translateZ(20px) scale(1.05);
+            border-color: #ff00ff;
+            box-shadow: 0 25px 80px rgba(255, 0, 255, 0.4);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .cyber-card:nth-child(2n) {
+            border-color: rgba(0, 255, 255, 0.4);
+        }
+
+        .cyber-card:nth-child(2n):hover {
+            border-color: #00ffff;
+            box-shadow: 0 25px 80px rgba(0, 255, 255, 0.4);
+            transform: rotateX(-10deg) rotateY(-10deg) translateZ(20px) scale(1.05);
+        }
+
+        .cyber-card:nth-child(3n) {
+            border-color: rgba(0, 255, 0, 0.4);
+        }
+
+        .cyber-card:nth-child(3n):hover {
+            border-color: #00ff00;
+            box-shadow: 0 25px 80px rgba(0, 255, 0, 0.4);
+            transform: rotateX(5deg) rotateY(-5deg) translateZ(20px) scale(1.05);
+        }
+
+        .cyber-symbol {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            display: block;
+            filter: drop-shadow(0 0 15px currentColor);
+            transition: all 0.4s ease;
+            transform: translateZ(10px);
+        }
+
+        .cyber-card:hover .cyber-symbol {
+            transform: scale(1.3) rotate(10deg) translateZ(20px);
+            filter: drop-shadow(0 0 30px currentColor);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1.3) rotate(10deg) translateZ(20px); }
+            50% { transform: scale(1.4) rotate(15deg) translateZ(25px); }
+            100% { transform: scale(1.3) rotate(10deg) translateZ(20px); }
+        }
+
+        .cyber-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+            transition: all 0.4s ease;
+            transform: translateZ(5px);
+        }
+
+        .cyber-card:hover h3 {
+            color: #000000;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            transform: translateZ(15px);
+        }
+
+        .cyber-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            transition: all 0.4s ease;
+            transform: translateZ(0px);
+        }
+
+        .cyber-card:hover p {
+            color: #000000;
+            transform: translateZ(10px);
+        }
+
+        .cyber-formula {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 255, 0.4);
+            font-size: 1.3rem;
+            color: #00ffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            transition: all 0.4s ease;
+            transform: translateZ(0px);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cyber-card:hover .cyber-formula {
+            background: rgba(0, 255, 255, 0.2);
+            border-color: #00ffff;
+            transform: scale(1.1) translateZ(15px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+        }
+
+        /* Hologram effect */
+        .hologram {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 0, 255, 0.1), rgba(0, 255, 255, 0.1), rgba(0, 255, 0, 0.1));
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 0;
+            border-radius: 18px;
+        }
+
+        .cyber-card:hover .hologram {
+            opacity: 1;
+            animation: hologram-flicker 2s infinite;
+        }
+
+        @keyframes hologram-flicker {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Color variations */
+        .card-1 { color: #ff00ff; }
+        .card-2 { color: #00ffff; }
+        .card-3 { color: #00ff00; }
+        .card-4 { color: #ffff00; }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cyber-card {
+                padding: 30px;
+                transform: none;
+            }
+
+            .cyber-card:hover {
+                transform: scale(1.02);
+            }
+
+            .cyber-symbol {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Glitch effect on hover */
+        .cyber-card:hover h3 {
+            animation: glitch 0.3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translateZ(15px); }
+            20% { transform: translateZ(15px) translateX(-2px); }
+            40% { transform: translateZ(15px) translateX(2px); }
+            60% { transform: translateZ(15px) translateX(-1px); }
+            80% { transform: translateZ(15px) translateX(1px); }
+            100% { transform: translateZ(15px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-rain" id="matrix-rain"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Bagaimana Membuat Kesimpulan?</h1>
+
+        </div>
+
+        <div class="cards-grid">
+            <div class="cyber-card card-1">
+                <div class="hologram"></div>
+                <span class="cyber-symbol">1</span>
+                <h3>Pertama</h3>
+                <p>Mulailah membuat kalimat kesimpulan dengan kata kunci</p>
+                <div class="cyber-formula">Jadi,.....</div>
+            </div>
+            <div class="cyber-card card-2">
+                <div class="hologram"></div>
+                <span class="cyber-symbol">2</span>
+                <h3>Kedua</h3>
+                <p>Karena pertanyaan pada permasalahan lebih dari satu maka harus disimpulkan satu-satu</p>
+               
+            </div>
+<!-- 
+            <div class="cyber-card card-3">
+                <div class="hologram"></div>
+                <span class="cyber-symbol">3</span>
+                <h3>Ketiga</h3>
+                <p>Berikan jawaban untuk permasalahan kedua menggunakan rumus jarak koordinat</p>
+                <div class="cyber-formula"></div>
+            </div>
+
+            <div class="cyber-card card-4">
+                <div class="hologram"></div>
+                <span class="cyber-symbol">4</span>
+                <h3>VERIFIKASI SATUAN</h3>
+                <p>Pastikan bahwa kamu telah menuliskan satuan dari ukuran jarak tersebut</p>
+                <div class="cyber-formula">meter</div>
+            </div> -->
+        </div>
+    </div>
+
+    <script>
+        // Matrix rain effect
+        const matrixRain = document.getElementById('matrix-rain');
+        const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+
+        function createMatrixColumn() {
+            const column = document.createElement('div');
+            column.className = 'matrix-column';
+            column.style.left = Math.random() * 100 + '%';
+            column.style.animationDelay = Math.random() * 2 + 's';
+            column.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            column.textContent = chars[Math.floor(Math.random() * chars.length)].repeat(Math.floor(Math.random() * 15) + 5);
+            matrixRain.appendChild(column);
+
+            setTimeout(() => {
+                matrixRain.removeChild(column);
+            }, 8000);
+        }
+
+        setInterval(createMatrixColumn, 150);
+
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = Math.random() * 30 + 10 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (Math.random() * 4 + 8) + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 16000);
+        }
+
+        // Create initial particles
+        for (let i = 0; i < 20; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+
+        // Continue creating particles
+        setInterval(createParticle, 3000);
+
+        // Add click animation to cards
+        document.querySelectorAll('.cyber-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    card.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Add mouse movement parallax effect
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.cyber-card');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            cards.forEach((card, index) => {
+                const speed = (index + 1) * 0.3;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                card.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        // Add scroll effect for 3D
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+
+            document.querySelectorAll('.cyber-card').forEach(card => {
+                card.style.transform = `translateZ(${rate}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
